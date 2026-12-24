@@ -87,6 +87,14 @@
       'assets/favicons/modelscope.ico',
       'https://cdn.modelscope.cn/static/favicon.ico'
     ],
+    'hf-mirror.com': [
+      `${LOBEHUB_NPMMIRROR}/huggingface-color.png`,
+      `${LOBEHUB_NPMMIRROR}/huggingface.png`
+    ],
+    'huggingface.co': [
+      `${LOBEHUB_NPMMIRROR}/huggingface-color.png`,
+      `${LOBEHUB_NPMMIRROR}/huggingface.png`
+    ],
     'deepseek.com': [
       'assets/favicons/deepseek.png',
       'https://cdn.deepseek.com/chat/icon.png'
