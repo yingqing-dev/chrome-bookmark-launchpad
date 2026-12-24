@@ -20,19 +20,39 @@
     return /^(https?|chrome-extension):\/\//i.test(String(url || '').trim());
   }
 
+  const LOBEHUB_NPMMIRROR = 'https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/light';
+
   const DEFAULT_ICON_CATALOG = {
-    'chatgpt.com': ['https://chatgpt.com/favicon.ico'],
-    'openai.com': ['https://openai.com/favicon.ico'],
+    'chatgpt.com': [
+      `${LOBEHUB_NPMMIRROR}/openai.png`,
+      'https://chatgpt.com/favicon.ico'
+    ],
+    'openai.com': [
+      `${LOBEHUB_NPMMIRROR}/openai.png`,
+      'https://openai.com/favicon.ico'
+    ],
+    'claude.ai': [
+      `${LOBEHUB_NPMMIRROR}/claude.png`
+    ],
     'github.com': [
-      'https://github.githubassets.com/favicons/favicon.svg',
-      'https://github.com/favicon.ico'
+      `${LOBEHUB_NPMMIRROR}/github.png`,
+      'https://github.githubassets.com/favicons/favicon.svg'
     ],
     'gitlab.com': ['https://gitlab.com/favicon.ico'],
     'google.com': ['https://www.google.com/favicon.ico'],
-    'gemini.google.com': ['https://cdn.simpleicons.org/googlegemini/8E75B2'],
+    'gemini.google.com': [
+      `${LOBEHUB_NPMMIRROR}/gemini.png`,
+      'https://cdn.simpleicons.org/googlegemini/8E75B2'
+    ],
     'youtube.com': ['https://www.youtube.com/favicon.ico'],
-    'notion.so': ['https://www.notion.so/images/favicon.ico'],
-    'figma.com': ['https://cdn.simpleicons.org/figma/F24E1E'],
+    'notion.so': [
+      `${LOBEHUB_NPMMIRROR}/notion.png`,
+      'https://www.notion.so/images/favicon.ico'
+    ],
+    'figma.com': [
+      `${LOBEHUB_NPMMIRROR}/figma.png`,
+      'https://cdn.simpleicons.org/figma/F24E1E'
+    ],
     'slack.com': ['https://slack.com/favicon.ico'],
     'x.com': ['https://abs.twimg.com/favicons/twitter.3.ico'],
     'twitter.com': ['https://cdn.simpleicons.org/x/000000'],
