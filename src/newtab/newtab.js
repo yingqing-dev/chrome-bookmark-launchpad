@@ -201,6 +201,7 @@
       const origin = new URL(item.url).origin;
       list.push(`${origin}/apple-touch-icon.png`);
       list.push(`${origin}/favicon.ico`);
+      list.push(`https://api.xinac.net/icon/?url=${encodeURIComponent(origin)}`);
     } catch {
       // ignore invalid url
     }
