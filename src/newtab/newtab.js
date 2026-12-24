@@ -2,7 +2,8 @@
   'use strict';
 
   const DB = globalThis.LaunchpadDB;
-  const D = globalThis.LaunchpadDefaults;
+  const C = globalThis.LaunchpadConfig;
+  const D = globalThis.LaunchpadUtils;
 
   const PROBE_FAILURE_TTL = 7 * 24 * 60 * 60 * 1000;
   const MAX_PROBE_CONCURRENCY = 6;
@@ -29,8 +30,8 @@
     probeFailures: {},
     presetCatalog: {},
     deletedPresetHosts: [],
-    catalog: { ...D.DEFAULT_ICON_CATALOG },
-    preferences: { ...D.DEFAULT_PREFERENCES },
+    catalog: { ...C.DEFAULT_ICON_CATALOG },
+    preferences: { ...C.DEFAULT_PREFERENCES },
     probing: new Set(),
     probeQueue: [],
     probeActive: 0,
@@ -115,6 +116,7 @@
               title: child.title || D.getHostname(child.url),
               url: child.url,
               folder: folder || '书签',
+              dateAdded: child.dateAdded || 0,
               parents
             });
           }
@@ -150,7 +152,7 @@
     state.probeFailures = kv.probeFailures || {};
     state.presetCatalog = kv.presetCatalog || {};
     state.deletedPresetHosts = kv.deletedPresetHosts || [];
-    state.preferences = { ...D.DEFAULT_PREFERENCES, ...(kv.preferences || {}) };
+    state.preferences = { ...C.DEFAULT_PREFERENCES, ...(kv.preferences || {}) };
     state.catalog = D.mergeCatalog(state.presetCatalog, state.deletedPresetHosts);
     document.body.classList.toggle('compact', Boolean(state.preferences.compactMode));
   }
@@ -377,6 +379,32 @@
     return `${item.title} ${item.url} ${item.folder}`.toLowerCase().includes(q);
   }
 
+  function sortItems(items) {
+    const mode = state.preferences.sortBy || 'title-asc';
+    if (mode === 'native') return items;
+
+    const list = [...items];
+    const cmpText = (a, b) => a.localeCompare(b, 'zh-CN', { numeric: true, sensitivity: 'base' });
+
+    if (mode === 'usage-desc') {
+      list.sort((a, b) => {
+        const diff = (state.usage[b.id] || 0) - (state.usage[a.id] || 0);
+        return diff || cmpText(cleanTitle(a), cleanTitle(b));
+      });
+    } else if (mode === 'host-asc') {
+      list.sort((a, b) => {
+        const diff = cmpText(D.getHostname(a.url), D.getHostname(b.url));
+        return diff || cmpText(cleanTitle(a), cleanTitle(b));
+      });
+    } else if (mode === 'recent-desc') {
+      list.sort((a, b) => (b.dateAdded || 0) - (a.dateAdded || 0));
+    } else {
+      // title-asc (默认 A-Z)
+      list.sort((a, b) => cmpText(cleanTitle(a), cleanTitle(b)));
+    }
+    return list;
+  }
+
   function render() {
     revokeObjectUrls();
 
@@ -395,7 +423,7 @@
     }
     filters.innerHTML = filterButtons.join('');
 
-    const visibleItems = state.flat.filter(matches);
+    const visibleItems = sortItems(state.flat.filter(matches));
 
     const popularItems =
       state.preferences.showPopular && !state.query && state.filter === 'all'
@@ -413,12 +441,30 @@
          <div class="section-divider"></div>`
       : '';
 
-    const mainGridHtml = visibleItems.length
-      ? `<section class="section-block">
+    let mainGridHtml = '';
+    if (visibleItems.length) {
+      if (state.preferences.groupByFolder && state.filter === 'all' && !state.query) {
+        const byFolder = new Map();
+        for (const item of visibleItems) {
+          if (!byFolder.has(item.folder)) byFolder.set(item.folder, []);
+          byFolder.get(item.folder).push(item);
+        }
+        mainGridHtml = [...byFolder.entries()]
+          .map(
+            ([folder, items]) =>
+              `<section class="section-block">
+                 <div class="section-label">${D.escapeHtml(folder)}</div>
+                 <div class="grid">${items.map(cardHtml).join('')}</div>
+               </section>`
+          )
+          .join('');
+      } else {
+        mainGridHtml = `<section class="section-block">
            ${popularItems.length ? '<div class="section-label">全部书签</div>' : ''}
            <div class="grid">${visibleItems.map(cardHtml).join('')}</div>
-         </section>`
-      : '';
+         </section>`;
+      }
+    }
 
     content.innerHTML = popularHtml + mainGridHtml;
     empty.hidden = visibleItems.length > 0;

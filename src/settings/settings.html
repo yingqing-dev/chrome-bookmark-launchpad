@@ -75,6 +75,28 @@
           </div>
           <input type="checkbox" class="toggle" data-pref="compactMode">
         </label>
+
+        <div class="setting-row">
+          <div>
+            <strong>书签排序方式</strong>
+            <span>默认按标题 A-Z 排序（支持中文拼音与数字自然排序）。</span>
+          </div>
+          <select class="select-input" data-pref-select="sortBy" aria-label="书签排序方式">
+            <option value="title-asc">按标题 A-Z（默认）</option>
+            <option value="usage-desc">按访问频率</option>
+            <option value="host-asc">按域名 A-Z</option>
+            <option value="recent-desc">按最近添加</option>
+            <option value="native">Chrome 原生顺序</option>
+          </select>
+        </div>
+
+        <label class="setting-row">
+          <div>
+            <strong>按文件夹分组显示</strong>
+            <span>在「全部」且无搜索词时，按书签文件夹分段展示。</span>
+          </div>
+          <input type="checkbox" class="toggle" data-pref="groupByFolder">
+        </label>
       </div>
     </section>
 
@@ -132,6 +154,30 @@
       <div class="panel">
         <div class="section-title">
           <div>
+            <h2>本地 Agent Bridge</h2>
+            <p>开启后扩展后台会主动连接本机 <code>127.0.0.1</code> Bridge，允许本地 Agent 通过 REST API 读写书签、执行批量整理与修改配置。</p>
+          </div>
+          <span class="badge" id="bridge-status-badge">未启用</span>
+        </div>
+
+        <label class="setting-row" style="border-top:0;padding-top:4px;">
+          <div>
+            <strong>启用本地 Agent Bridge</strong>
+            <span>默认关闭，仅连接本机回环地址 <code>http://127.0.0.1</code>。</span>
+          </div>
+          <input type="checkbox" class="toggle" id="bridge-enabled">
+        </label>
+
+        <div class="catalog-form" style="grid-template-columns:1fr 1.5fr auto;margin-top:10px;margin-bottom:0;">
+          <input id="bridge-url" type="url" placeholder="http://127.0.0.1:43120" autocomplete="off">
+          <input id="bridge-token" type="password" placeholder="Bridge Token（~/.launchpad-bridge-token）" autocomplete="off">
+          <button type="button" id="bridge-save" class="btn-primary">保存并连接</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">
+          <div>
             <h2>缓存与数据管理</h2>
             <p>所有配置、访问次数、书签快照和图标 Blob 均存储在 IndexedDB <code>launchpad-db</code> 中。</p>
           </div>
@@ -161,7 +207,8 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="../shared/db.js"></script>
-  <script src="../shared/defaults.js"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/utils.js"></script>
   <script src="settings.js"></script>
 </body>
 </html>

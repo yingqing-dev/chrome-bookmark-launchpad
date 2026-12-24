@@ -7,9 +7,16 @@
   "chrome_url_overrides": {
     "newtab": "src/newtab/newtab.html"
   },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
   "permissions": [
     "bookmarks",
-    "favicon"
+    "favicon",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
   ],
   "icons": {
     "16": "assets/icons/icon16.png",

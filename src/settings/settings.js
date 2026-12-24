@@ -2,7 +2,8 @@
   'use strict';
 
   const DB = globalThis.LaunchpadDB;
-  const D = globalThis.LaunchpadDefaults;
+  const C = globalThis.LaunchpadConfig;
+  const D = globalThis.LaunchpadUtils;
 
   const TAB_META = {
     general: { title: '基本设置', desc: '调整启动台的打开方式、展示密度和常用栏。' },
@@ -18,7 +19,7 @@
     catalog: {},
     usage: {},
     iconOverrides: {},
-    preferences: { ...D.DEFAULT_PREFERENCES },
+    preferences: { ...C.DEFAULT_PREFERENCES },
     bookmarksById: new Map(),
     iconStats: { count: 0, bytes: 0 },
     snapshotUpdatedAt: null,
@@ -64,17 +65,38 @@
     state.deletedPresetHosts = kv.deletedPresetHosts || [];
     state.usage = kv.usage || {};
     state.iconOverrides = kv.iconOverrides || {};
-    state.preferences = { ...D.DEFAULT_PREFERENCES, ...(kv.preferences || {}) };
+    state.preferences = { ...C.DEFAULT_PREFERENCES, ...(kv.preferences || {}) };
     state.catalog = D.mergeCatalog(state.presetCatalog, state.deletedPresetHosts);
     state.iconStats = iconStats;
     state.snapshotUpdatedAt = snapshot?.updatedAt || null;
     state.bookmarksById = bookmarksById;
 
     renderPreferences();
+    renderBridgeConfig();
     renderCatalog();
     renderOverrides();
     renderStats();
     renderStorage();
+  }
+
+  function renderBridgeConfig() {
+    const cfg = state.kv.bridge || {};
+    $('bridge-enabled').checked = Boolean(cfg.enabled);
+    $('bridge-url').value = cfg.url || 'http://127.0.0.1:43120';
+    $('bridge-token').value = cfg.token || '';
+    const badge = $('bridge-status-badge');
+    if (!cfg.enabled) {
+      badge.textContent = '未启用';
+      return;
+    }
+    badge.textContent = '检测中…';
+    chrome.runtime.sendMessage({ type: 'launchpad-bridge-status' }, (res) => {
+      if (chrome.runtime.lastError || !res?.reachable) {
+        badge.textContent = '未连接 Bridge';
+        return;
+      }
+      badge.textContent = res.health?.connected ? '已连接' : 'Bridge 在线';
+    });
   }
 
   function switchTab(tab) {
@@ -95,6 +117,10 @@
     document.querySelectorAll('[data-pref]').forEach((input) => {
       const key = input.dataset.pref;
       input.checked = Boolean(state.preferences[key]);
+    });
+    document.querySelectorAll('[data-pref-select]').forEach((select) => {
+      const key = select.dataset.prefSelect;
+      select.value = state.preferences[key] || C.DEFAULT_PREFERENCES[key] || '';
     });
   }
 
@@ -284,6 +310,16 @@
     });
   });
 
+  document.querySelectorAll('[data-pref-select]').forEach((select) => {
+    select.addEventListener('change', async () => {
+      state.preferences[select.dataset.prefSelect] = select.value;
+      await DB.setKV('preferences', state.preferences);
+      state.kv.preferences = state.preferences;
+      renderStorage();
+      showToast('排序方式已保存');
+    });
+  });
+
   // Events: Add preset host/url
   $('add-preset-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -321,7 +357,7 @@
     if (target.dataset.deleteHost) {
       const host = target.dataset.deleteHost;
       delete state.presetCatalog[host];
-      if (D.DEFAULT_ICON_CATALOG[host] && !state.deletedPresetHosts.includes(host)) {
+      if (C.DEFAULT_ICON_CATALOG[host] && !state.deletedPresetHosts.includes(host)) {
         state.deletedPresetHosts.push(host);
       }
       await saveCatalog();
@@ -376,7 +412,7 @@
         state.presetCatalog[host] = list;
       } else {
         delete state.presetCatalog[host];
-        if (D.DEFAULT_ICON_CATALOG[host] && !state.deletedPresetHosts.includes(host)) {
+        if (C.DEFAULT_ICON_CATALOG[host] && !state.deletedPresetHosts.includes(host)) {
           state.deletedPresetHosts.push(host);
         }
       }
@@ -401,6 +437,25 @@
 
   $('clear-overrides-inline').addEventListener('click', clearOverrides);
   $('clear-usage-inline').addEventListener('click', clearUsage);
+
+  $('bridge-save').addEventListener('click', async () => {
+    const url = $('bridge-url').value.trim().replace(/\/+$/, '') || 'http://127.0.0.1:43120';
+    if (!url.startsWith('http://127.0.0.1')) {
+      showToast('出于安全限制，Bridge 地址仅支持 http://127.0.0.1');
+      return;
+    }
+    const bridge = {
+      enabled: $('bridge-enabled').checked,
+      url,
+      token: $('bridge-token').value.trim()
+    };
+    await DB.setKV('bridge', bridge);
+    state.kv.bridge = bridge;
+    renderBridgeConfig();
+    renderStorage();
+    chrome.runtime.sendMessage({ type: 'launchpad-bridge-wake' }, () => {});
+    showToast(bridge.enabled ? 'Bridge 配置已保存并尝试连接' : '已关闭本地 Bridge');
+  });
 
   // Events: Storage panel actions
   document.querySelectorAll('[data-action]').forEach((btn) => {

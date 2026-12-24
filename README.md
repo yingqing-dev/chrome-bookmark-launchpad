@@ -43,7 +43,8 @@ chrome-bookmark-launchpad/
     │   └── settings.js
     ├── shared/                   # 共享模块
     │   ├── db.js                 # IndexedDB 封装 (launchpad-db)
-    │   └── defaults.js           # 默认偏好、默认图标目录与工具函数
+    │   ├── config.js             # 纯默认配置（偏好与默认图标源）
+    │   └── utils.js              # 纯工具函数（URL 解析、合并、转义）
     └── workers/
         └── icon-probe-worker.js  # CORS 安全图标探测 Worker
 ```
