@@ -81,6 +81,9 @@
       bundledIcon('feishu.ico'),
       'https://www.feishu.cn/favicon.ico'
     ].filter(Boolean),
+    'ekuaibao.com': [bundledIcon('ekuaibao.svg')].filter(Boolean),
+    'ekuaibao.net': [bundledIcon('ekuaibao.svg')].filter(Boolean),
+    'hosecloud.com': [bundledIcon('ekuaibao.svg')].filter(Boolean),
     'metaso.cn': [
       'https://metaso.cn/apple-touch-icon.png'
     ],
