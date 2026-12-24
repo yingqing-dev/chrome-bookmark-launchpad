@@ -212,6 +212,12 @@
     if (state.probing.has(item.id)) return false;
     if (state.iconBlobCache.has(item.id)) return false;
 
+    // 已经命中扩展内置高清图标时无需再走网络探测
+    if (!state.iconOverrides[item.id]) {
+      const catalogUrls = D.findCatalogUrls(state.catalog, item.url);
+      if (catalogUrls.some((u) => /^chrome-extension:\/\//i.test(u))) return false;
+    }
+
     const failedAt = state.probeFailures[item.id];
     if (failedAt && Date.now() - failedAt < PROBE_FAILURE_TTL && !state.iconOverrides[item.id]) {
       return false;

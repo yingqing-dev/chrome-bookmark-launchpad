@@ -8,6 +8,18 @@
     compactMode: false
   };
 
+  function bundledIcon(filename) {
+    try {
+      return chrome.runtime.getURL(`assets/favicons/${filename}`);
+    } catch {
+      return '';
+    }
+  }
+
+  function isValidIconUrl(url) {
+    return /^(https?|chrome-extension):\/\//i.test(String(url || '').trim());
+  }
+
   const DEFAULT_ICON_CATALOG = {
     'chatgpt.com': ['https://chatgpt.com/favicon.ico'],
     'openai.com': ['https://openai.com/favicon.ico'],
@@ -19,19 +31,64 @@
     'google.com': ['https://www.google.com/favicon.ico'],
     'gemini.google.com': ['https://cdn.simpleicons.org/googlegemini/8E75B2'],
     'youtube.com': ['https://www.youtube.com/favicon.ico'],
-    'bilibili.com': ['https://www.bilibili.com/favicon.ico'],
     'notion.so': ['https://www.notion.so/images/favicon.ico'],
     'figma.com': ['https://cdn.simpleicons.org/figma/F24E1E'],
     'slack.com': ['https://slack.com/favicon.ico'],
-    'feishu.cn': ['https://www.feishu.cn/favicon.ico'],
-    'doubao.com': ['https://www.doubao.com/favicon.ico'],
-    'weixin.qq.com': ['https://cdn.simpleicons.org/wechat/07C160'],
-    'work.weixin.qq.com': ['https://cdn.simpleicons.org/wecom/07C160'],
-    'taobao.com': ['https://cdn.simpleicons.org/taobao/FF4400'],
-    'jd.com': ['https://cdn.simpleicons.org/jd/FF0000'],
-    'zhihu.com': ['https://www.zhihu.com/favicon.ico'],
     'x.com': ['https://abs.twimg.com/favicons/twitter.3.ico'],
-    'twitter.com': ['https://cdn.simpleicons.org/x/000000']
+    'twitter.com': ['https://cdn.simpleicons.org/x/000000'],
+    // 国内高频站点：优先使用随扩展打包的本地高清图标（0ms 加载、零 CORS、零网络请求），在线 CDN 作为兜底
+    'doubao.com': [
+      bundledIcon('doubao.png'),
+      'https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon_v2.png'
+    ].filter(Boolean),
+    'dingtalk.com': [
+      bundledIcon('dingtalk.png'),
+      'https://img.alicdn.com/imgextra/i4/O1CN01rKoB3z1aeBMoQEokF_!!6000000003354-2-tps-112-112.png'
+    ].filter(Boolean),
+    'volcengine.com': [
+      bundledIcon('volcengine.png'),
+      'https://portal.volccdn.com/obj/volcfe/misc/favicon.png'
+    ].filter(Boolean),
+    'taobao.com': [
+      bundledIcon('taobao.png'),
+      'https://img.alicdn.com/tps/i3/T1OjaVFl4dXXa.JOZB-114-114.png'
+    ].filter(Boolean),
+    'bilibili.com': [
+      bundledIcon('bilibili.png'),
+      'https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png'
+    ].filter(Boolean),
+    'jd.com': [
+      bundledIcon('jd.ico'),
+      'https://storage.360buyimg.com/retail-mall/mall-common-component/favicon.ico'
+    ].filter(Boolean),
+    'zhihu.com': [
+      bundledIcon('zhihu.png'),
+      'https://static.zhihu.com/heifetz/assets/apple-touch-icon-152.81060cab.png'
+    ].filter(Boolean),
+    'modelscope.cn': [
+      bundledIcon('modelscope.ico'),
+      'https://cdn.modelscope.cn/static/favicon.ico'
+    ].filter(Boolean),
+    'deepseek.com': [
+      bundledIcon('deepseek.png'),
+      'https://cdn.deepseek.com/chat/icon.png'
+    ].filter(Boolean),
+    'kimi.com': [
+      bundledIcon('kimi.png'),
+      'https://www.kimi.com/pwa-192.png'
+    ].filter(Boolean),
+    'feishu.cn': [
+      bundledIcon('feishu.ico'),
+      'https://www.feishu.cn/favicon.ico'
+    ].filter(Boolean),
+    'metaso.cn': [
+      'https://metaso.cn/apple-touch-icon.png'
+    ],
+    'siliconflow.cn': [
+      'https://cloud.siliconflow.cn/favicon.ico'
+    ],
+    'weixin.qq.com': ['https://cdn.simpleicons.org/wechat/07C160'],
+    'work.weixin.qq.com': ['https://cdn.simpleicons.org/wecom/07C160']
   };
 
   function normalizeCatalogMap(raw) {
@@ -43,7 +100,7 @@
       const list = Array.isArray(value) ? value : [value];
       const cleaned = list
         .map((url) => String(url || '').trim())
-        .filter((url) => /^https?:\/\//i.test(url));
+        .filter((url) => isValidIconUrl(url));
       if (cleaned.length) out[cleanHost] = cleaned;
     }
     return out;
