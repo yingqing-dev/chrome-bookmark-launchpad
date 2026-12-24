@@ -28,6 +28,7 @@
       'https://openai.com/favicon.ico'
     ],
     'claude.ai': [
+      `${LOBEHUB_NPMMIRROR}/claude-color.png`,
       `${LOBEHUB_NPMMIRROR}/claude.png`
     ],
     'github.com': [
@@ -37,8 +38,8 @@
     'gitlab.com': ['https://gitlab.com/favicon.ico'],
     'google.com': ['https://www.google.com/favicon.ico'],
     'gemini.google.com': [
-      `${LOBEHUB_NPMMIRROR}/gemini.png`,
-      'https://cdn.simpleicons.org/googlegemini/8E75B2'
+      `${LOBEHUB_NPMMIRROR}/gemini-color.png`,
+      `${LOBEHUB_NPMMIRROR}/gemini.png`
     ],
     'youtube.com': ['https://www.youtube.com/favicon.ico'],
     'notion.so': [
@@ -46,8 +47,8 @@
       'https://www.notion.so/images/favicon.ico'
     ],
     'figma.com': [
-      `${LOBEHUB_NPMMIRROR}/figma.png`,
-      'https://cdn.simpleicons.org/figma/F24E1E'
+      `${LOBEHUB_NPMMIRROR}/figma-color.png`,
+      `${LOBEHUB_NPMMIRROR}/figma.png`
     ],
     'slack.com': ['https://slack.com/favicon.ico'],
     'x.com': ['https://abs.twimg.com/favicons/twitter.3.ico'],

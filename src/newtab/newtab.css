@@ -395,9 +395,14 @@ body.compact .favicon {
 }
 
 .favicon.is-full {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+body.compact .favicon.is-full {
+  width: 29px;
+  height: 29px;
 }
 
 .fallback {
