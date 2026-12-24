@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "yingqing-dev 启动台",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "纯 IndexedDB 本地优先的 Chrome 原生书签启动台",
   "author": "yingqing-dev",
   "chrome_url_overrides": {
