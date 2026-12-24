@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>启动台 · Launchpad</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="../../assets/icons/icon32.png" alt="">
+      </div>
+      <div class="search-wrap" id="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索书签、网址或文件夹…" aria-label="搜索书签">
+        <kbd id="search-kbd">⌘ K</kbd>
+        <button id="clear" type="button" title="清空搜索" aria-label="清空搜索">×</button>
+      </div>
+      <div class="topbar-meta">
+        <span id="summary" class="count-pill" aria-live="polite">读取中…</span>
+        <a href="../settings/settings.html" id="settings-open" class="icon-btn" title="设置" aria-label="打开设置">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <nav id="filters" class="filters" aria-label="书签分类"></nav>
+
+    <section id="content" aria-live="polite"></section>
+
+    <div id="empty" class="empty" hidden>
+      <div class="empty-icon">⌕</div>
+      <h2>没有找到匹配书签</h2>
+      <p>试试其他关键词，或按 <kbd class="inline-kbd">Esc</kbd> 重置搜索</p>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="context-menu" class="context-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-action="open-new">在新标签页打开</button>
+    <button type="button" role="menuitem" data-action="copy-url">复制链接</button>
+    <button type="button" role="menuitem" data-action="copy-title">复制标题</button>
+    <div class="menu-divider"></div>
+    <button type="button" role="menuitem" data-action="icon">设置高清图标…</button>
+    <button type="button" role="menuitem" data-action="clear-icon" class="danger">清除自定义图标</button>
+  </div>
+
+  <dialog id="icon-dialog">
+    <form method="dialog" id="icon-form">
+      <h3>设置自定义图标</h3>
+      <p id="icon-dialog-subtitle" class="dialog-sub">按书签 ID 保存在本机 IndexedDB，不修改原始书签。</p>
+      <div class="icon-preview-row">
+        <div class="icon-preview-box" id="icon-preview-box">
+          <span class="preview-placeholder">?</span>
+        </div>
+        <input id="icon-url" type="url" placeholder="https://example.com/icon.png" autocomplete="off">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="clear-icon-dialog" class="btn-ghost-danger">清除自定义</button>
+        <div class="dialog-actions-right">
+          <button type="submit" value="cancel" class="btn-secondary">取消</button>
+          <button type="button" id="save-icon" class="btn-primary">保存图标</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../shared/db.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "yingqing-dev 启动台",
+  "version": "1.1.0",
+  "description": "纯 IndexedDB 本地优先的 Chrome 原生书签启动台",
+  "author": "yingqing-dev",
+  "chrome_url_overrides": {
+    "newtab": "src/newtab/newtab.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "favicon"
+  ],
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

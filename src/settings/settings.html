@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>设置 · yingqing-dev 启动台</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../../assets/icons/icon32.png" alt="">
+      <div>
+        <span class="brand-sub">yingqing-dev</span>
+        <strong>启动台</strong>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="side-nav" aria-label="设置分类">
+      <button type="button" class="active" data-tab="general">基本设置</button>
+      <button type="button" data-tab="icons">图标管理</button>
+      <button type="button" data-tab="stats">访问统计</button>
+      <button type="button" data-tab="storage">存储与隐私</button>
+    </nav>
+
+    <a href="../newtab/newtab.html" class="back">← 返回启动台</a>
+  </aside>
+
+  <main class="main">
+    <header class="page-header">
+      <p class="overline">PREFERENCES</p>
+      <h1 id="page-title">基本设置</h1>
+      <p class="muted" id="page-desc">调整启动台的打开方式、展示密度和常用栏。</p>
+    </header>
+
+    <!-- Tab 1: General -->
+    <section class="tab-panel" data-panel="general">
+      <div class="panel">
+        <div class="section-title">
+          <div>
+            <h2>启动与展示</h2>
+            <p>所有偏好实时保存在本机 IndexedDB，新标签页打开即生效。</p>
+          </div>
+          <span class="badge">IndexedDB · launchpad-db</span>
+        </div>
+
+        <label class="setting-row">
+          <div>
+            <strong>在新标签页打开书签</strong>
+            <span>关闭时点击卡片将在当前标签页直接跳转。</span>
+          </div>
+          <input type="checkbox" class="toggle" data-pref="openInNewTab">
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>显示「常用」置顶栏</strong>
+            <span>在「全部」视图顶部展示访问次数最多的前 10 个书签。</span>
+          </div>
+          <input type="checkbox" class="toggle" data-pref="showPopular">
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>卡片显示域名副标题</strong>
+            <span>在书签标题下方显示精简主机名，方便区分同名站点。</span>
+          </div>
+          <input type="checkbox" class="toggle" data-pref="showHost">
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>紧凑网格模式</strong>
+            <span>缩小卡片间距和图标底托，单屏展示更多书签。</span>
+          </div>
+          <input type="checkbox" class="toggle" data-pref="compactMode">
+        </label>
+      </div>
+    </section>
+
+    <!-- Tab 2: Icons -->
+    <section class="tab-panel" data-panel="icons" hidden>
+      <div class="panel">
+        <div class="section-title">
+          <div>
+            <h2>Host 图标源管理</h2>
+            <p>每个域名可配置多个候选 URL，按顺序探测，支持增删改、排序与删除内置项。</p>
+          </div>
+          <button type="button" id="reset-catalog" class="btn-secondary">恢复默认目录</button>
+        </div>
+
+        <form id="add-preset-form" class="catalog-form">
+          <input id="host-input" type="text" placeholder="域名，例如 github.com" autocomplete="off">
+          <input id="url-input" type="url" placeholder="候选图标 URL，例如 https://github.com/favicon.ico" autocomplete="off">
+          <button type="submit" class="btn-primary">添加预设置</button>
+        </form>
+
+        <div id="catalog-list" class="catalog-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">
+          <div>
+            <h2>单书签自定义图标</h2>
+            <p>通过启动台右键菜单设置的专属图标覆盖记录。</p>
+          </div>
+          <button type="button" id="clear-overrides-inline" class="btn-ghost-danger">清空全部覆盖</button>
+        </div>
+        <div id="overrides-list" class="simple-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Stats -->
+    <section class="tab-panel" data-panel="stats" hidden>
+      <div class="stats-summary" id="stats-summary"></div>
+      <div class="panel">
+        <div class="section-title">
+          <div>
+            <h2>访问排行榜</h2>
+            <p>仅保存在本机 IndexedDB，不上传任何统计数据。</p>
+          </div>
+          <button type="button" id="clear-usage-inline" class="btn-ghost-danger">清空访问次数</button>
+        </div>
+        <div id="stats-list" class="stats-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Storage -->
+    <section class="tab-panel" data-panel="storage" hidden>
+      <div class="stats-summary" id="storage-summary"></div>
+
+      <div class="panel">
+        <div class="section-title">
+          <div>
+            <h2>缓存与数据管理</h2>
+            <p>所有配置、访问次数、书签快照和图标 Blob 均存储在 IndexedDB <code>launchpad-db</code> 中。</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" data-action="clear-icons">清空图标缓存</button>
+          <button type="button" data-action="clear-usage">清空访问次数</button>
+          <button type="button" data-action="clear-overrides">清空自定义图标</button>
+          <button type="button" data-action="export">导出配置 JSON</button>
+          <button type="button" data-action="reset-all" class="danger">重置全部本地数据</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">
+          <div>
+            <h2>本地数据快照</h2>
+            <p>当前 IndexedDB 中存储的键值数据预览（不含图标二进制 Blob）。</p>
+          </div>
+        </div>
+        <pre id="storage-view">读取中…</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/db.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
