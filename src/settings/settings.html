@@ -106,14 +106,14 @@
         <div class="section-title">
           <div>
             <h2>Host 图标源管理</h2>
-            <p>每个域名可配置多个候选 URL，按顺序探测，支持增删改、排序与删除内置项。</p>
+            <p>支持精确域名（仅匹配该域名）与通配符 <code>*.example.com</code>（匹配子域名），候选支持 <code>https://</code> 与 <code>data:image/</code> 内联图标，保存在本机 IndexedDB。</p>
           </div>
           <button type="button" id="reset-catalog" class="btn-secondary">恢复默认目录</button>
         </div>
 
         <form id="add-preset-form" class="catalog-form">
-          <input id="host-input" type="text" placeholder="域名，例如 github.com" autocomplete="off">
-          <input id="url-input" type="url" placeholder="候选图标 URL，例如 https://github.com/favicon.ico" autocomplete="off">
+          <input id="host-input" type="text" placeholder="域名或通配符，例如 github.com 或 *.example.com" autocomplete="off">
+          <input id="url-input" type="text" placeholder="图标 URL 或 data:image/svg+xml;base64,..." autocomplete="off">
           <button type="submit" class="btn-primary">添加预设置</button>
         </form>
 

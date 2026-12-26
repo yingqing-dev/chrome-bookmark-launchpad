@@ -7,6 +7,7 @@
     const value = String(rawUrl || '').trim();
     if (!value) return '';
     if (/^(https?|chrome-extension):\/\//i.test(value)) return value;
+    if (/^data:image\/[a-z0-9.+-]+(;base64)?,/i.test(value)) return value;
     if (/^assets\//i.test(value)) {
       try {
         return chrome.runtime.getURL(value);
@@ -21,11 +22,21 @@
     return Boolean(resolveIconUrl(url));
   }
 
+  function normalizeHostRule(rawHost) {
+    const value = String(rawHost || '').trim().toLowerCase();
+    if (!value) return '';
+    if (value.startsWith('*.')) {
+      const base = value.slice(2).replace(/^www\./, '').replace(/^\.+|\.+$/g, '');
+      return base ? `*.${base}` : '';
+    }
+    return value.replace(/^www\./, '');
+  }
+
   function normalizeCatalogMap(raw) {
     const out = {};
     if (!raw || typeof raw !== 'object') return out;
     for (const [host, value] of Object.entries(raw)) {
-      const cleanHost = String(host || '').trim().toLowerCase().replace(/^www\./, '');
+      const cleanHost = normalizeHostRule(host);
       if (!cleanHost) continue;
       const list = Array.isArray(value) ? value : [value];
       const cleaned = list
@@ -37,12 +48,13 @@
   }
 
   function mergeCatalog(overrides = {}, deletedHosts = []) {
-    const deleted = new Set((deletedHosts || []).map((h) => String(h).toLowerCase()));
+    const deleted = new Set((deletedHosts || []).map((h) => normalizeHostRule(h)));
     const merged = {};
     for (const [host, urls] of Object.entries(C.DEFAULT_ICON_CATALOG)) {
-      if (!deleted.has(host)) {
+      const cleanHost = normalizeHostRule(host);
+      if (!deleted.has(cleanHost)) {
         const resolved = urls.map((u) => resolveIconUrl(u)).filter(Boolean);
-        if (resolved.length) merged[host] = resolved;
+        if (resolved.length) merged[cleanHost] = resolved;
       }
     }
     const normalized = normalizeCatalogMap(overrides);
@@ -58,10 +70,14 @@
     try {
       const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, '');
       if (catalog[host]?.length) return catalog[host];
-      const matchedKey = Object.keys(catalog)
-        .filter((domain) => host.endsWith('.' + domain))
+      const wildcardKey = Object.keys(catalog)
+        .filter((key) => {
+          if (!key.startsWith('*.')) return false;
+          const domain = key.slice(2);
+          return domain && (host === domain || host.endsWith('.' + domain));
+        })
         .sort((a, b) => b.length - a.length)[0];
-      return matchedKey ? catalog[matchedKey] : [];
+      return wildcardKey ? catalog[wildcardKey] : [];
     } catch {
       return [];
     }
@@ -102,6 +118,7 @@
   globalThis.LaunchpadUtils = {
     resolveIconUrl,
     isValidIconUrl,
+    normalizeHostRule,
     normalizeCatalogMap,
     mergeCatalog,
     findCatalogUrls,

@@ -158,7 +158,7 @@
             )
             .join('')}
           <div class="add-source">
-            <input type="url" data-add-input="${D.escapeHtml(host)}" placeholder="新增候选图标 URL">
+            <input type="text" data-add-input="${D.escapeHtml(host)}" placeholder="新增候选图标 URL 或 data:image/...">
             <button type="button" data-add-url="${D.escapeHtml(host)}">添加</button>
           </div>
         </div>`
@@ -323,10 +323,10 @@
   // Events: Add preset host/url
   $('add-preset-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const host = $('host-input').value.trim().toLowerCase().replace(/^www\./, '');
+    const host = D.normalizeHostRule($('host-input').value);
     const url = $('url-input').value.trim();
-    if (!host || !/^https?:\/\//i.test(url)) {
-      showToast('请填写有效域名和 http/https 图标 URL');
+    if (!host || !D.isValidIconUrl(url)) {
+      showToast('请填写有效域名（支持 *.domain）和 http/https/data:image 图标地址');
       return;
     }
 
@@ -369,8 +369,8 @@
       const host = target.dataset.addUrl;
       const input = document.querySelector(`[data-add-input="${CSS.escape(host)}"]`);
       const url = input?.value.trim() || '';
-      if (!/^https?:\/\//i.test(url)) {
-        showToast('请输入以 http:// 或 https:// 开头的图片 URL');
+      if (!D.isValidIconUrl(url)) {
+        showToast('请输入 http/https 或 data:image/ 图标地址');
         return;
       }
       const list = [...(state.catalog[host] || [])];
@@ -398,8 +398,8 @@
       const next = prompt('修改候选图标 URL', list[idx]);
       if (next === null) return;
       const trimmed = next.trim();
-      if (!/^https?:\/\//i.test(trimmed)) {
-        showToast('URL 必须以 http:// 或 https:// 开头');
+      if (!D.isValidIconUrl(trimmed)) {
+        showToast('请输入 http/https 或 data:image/ 图标地址');
         return;
       }
       list[idx] = trimmed;

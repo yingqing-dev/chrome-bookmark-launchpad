@@ -23,7 +23,7 @@
       `${LOBEHUB_NPMMIRROR}/openai.png`,
       'https://chatgpt.com/favicon.ico'
     ],
-    'openai.com': [
+    '*.openai.com': [
       `${LOBEHUB_NPMMIRROR}/openai.png`,
       'https://openai.com/favicon.ico'
     ],
@@ -31,11 +31,11 @@
       `${LOBEHUB_NPMMIRROR}/claude-color.png`,
       `${LOBEHUB_NPMMIRROR}/claude.png`
     ],
-    'github.com': [
+    '*.github.com': [
       `${LOBEHUB_NPMMIRROR}/github.png`,
       'https://github.githubassets.com/favicons/favicon.svg'
     ],
-    'gitlab.com': ['https://gitlab.com/favicon.ico'],
+    '*.gitlab.com': ['https://gitlab.com/favicon.ico'],
     'google.com': ['https://www.google.com/favicon.ico'],
     'gemini.google.com': [
       `${LOBEHUB_NPMMIRROR}/gemini-color.png`,
@@ -55,35 +55,35 @@
     'twitter.com': ['https://cdn.simpleicons.org/x/000000'],
 
     // 国内高频站点：优先使用随扩展打包的本地高清图标（0ms、零 CORS、零网络请求）
-    'doubao.com': [
+    '*.doubao.com': [
       'assets/favicons/doubao.png',
       'https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon_v2.png'
     ],
-    'dingtalk.com': [
+    '*.dingtalk.com': [
       'assets/favicons/dingtalk.png',
       'https://img.alicdn.com/imgextra/i4/O1CN01rKoB3z1aeBMoQEokF_!!6000000003354-2-tps-112-112.png'
     ],
-    'volcengine.com': [
+    '*.volcengine.com': [
       'assets/favicons/volcengine.png',
       'https://portal.volccdn.com/obj/volcfe/misc/favicon.png'
     ],
-    'taobao.com': [
+    '*.taobao.com': [
       'assets/favicons/taobao.png',
       'https://img.alicdn.com/tps/i3/T1OjaVFl4dXXa.JOZB-114-114.png'
     ],
-    'bilibili.com': [
+    '*.bilibili.com': [
       'assets/favicons/bilibili.png',
       'https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png'
     ],
-    'jd.com': [
+    '*.jd.com': [
       'assets/favicons/jd.ico',
       'https://storage.360buyimg.com/retail-mall/mall-common-component/favicon.ico'
     ],
-    'zhihu.com': [
+    '*.zhihu.com': [
       'assets/favicons/zhihu.png',
       'https://static.zhihu.com/heifetz/assets/apple-touch-icon-152.81060cab.png'
     ],
-    'modelscope.cn': [
+    '*.modelscope.cn': [
       'assets/favicons/modelscope.ico',
       'https://cdn.modelscope.cn/static/favicon.ico'
     ],
@@ -91,27 +91,24 @@
       `${LOBEHUB_NPMMIRROR}/huggingface-color.png`,
       `${LOBEHUB_NPMMIRROR}/huggingface.png`
     ],
-    'huggingface.co': [
+    '*.huggingface.co': [
       `${LOBEHUB_NPMMIRROR}/huggingface-color.png`,
       `${LOBEHUB_NPMMIRROR}/huggingface.png`
     ],
-    'deepseek.com': [
+    '*.deepseek.com': [
       'assets/favicons/deepseek.png',
       'https://cdn.deepseek.com/chat/icon.png'
     ],
-    'kimi.com': [
+    '*.kimi.com': [
       'assets/favicons/kimi.png',
       'https://www.kimi.com/pwa-192.png'
     ],
-    'feishu.cn': [
+    '*.feishu.cn': [
       'assets/favicons/feishu.ico',
       'https://www.feishu.cn/favicon.ico'
     ],
-    'ekuaibao.com': ['assets/favicons/ekuaibao.svg'],
-    'ekuaibao.net': ['assets/favicons/ekuaibao.svg'],
-    'hosecloud.com': ['assets/favicons/ekuaibao.svg'],
     'metaso.cn': ['https://metaso.cn/apple-touch-icon.png'],
-    'siliconflow.cn': ['https://cloud.siliconflow.cn/favicon.ico'],
+    '*.siliconflow.cn': ['https://cloud.siliconflow.cn/favicon.ico'],
     'weixin.qq.com': ['https://cdn.simpleicons.org/wechat/07C160'],
     'work.weixin.qq.com': ['https://cdn.simpleicons.org/wecom/07C160']
   };
